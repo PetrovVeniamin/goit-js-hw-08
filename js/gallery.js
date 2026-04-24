@@ -88,15 +88,15 @@ gallery.innerHTML = markup;
 gallery.addEventListener('click', onGalleryClick);
 
 function onGalleryClick(event) {
-  event.preventDeafult();
+  event.preventDefault();
 
   if (event.target.nodeName !== 'IMG') {
     return;
   }
 
-  constlargeImageURL = event.target.dataset.source;
+  const largeImageURL = event.target.dataset.source;
 
-  const instance = basiclightbox.create(`
+  const instance = basicLightbox.create(`
     <img src="${largeImageURL}" width="800" height="600">`);
   instance.show();
 }
